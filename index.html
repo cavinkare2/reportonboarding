@@ -1201,7 +1201,7 @@
           <span>Click to Present</span>
         </button>
       </div>
-      <div class="slide-footer"><span>Party Onboarding Project</span><span>1 / 28</span></div>
+      <div class="slide-footer"><span>Party Onboarding Project</span><span>1 / 22</span></div>
     </section>
 
     <section class="slide" id="dataStatusSlide"></section>
@@ -1221,7 +1221,8 @@ const STATES={
   BIHAR:{name:"Bihar",sheetId:DEFAULT_SHEET_ID,gid:"2138353711",newGid:"525744938",requestedDistricts:20,receivedDistricts:20,pendingDistricts:0},
   ASSAM:{name:"Assam",sheetId:"1-sEIXuT670OSP3jxoYKFD7BkFjQWMmp7UD0WUjeGqRw",gid:"0",newGid:"1810756355",requestedDistricts:14,receivedDistricts:14,pendingDistricts:0},
   WB:{name:"West Bengal",sheetId:DEFAULT_SHEET_ID,gid:"1347135670",newGid:"1140724904",requestedDistricts:13,receivedDistricts:13,pendingDistricts:0},
-  JH:{name:"Jharkhand",sheetId:"1zYHliQrSaBppIvO_el5DNK5UrnNZgNPmI7JDED6FlyQ",gid:"0",newGid:"1788601208",requestedDistricts:10,receivedDistricts:9,pendingDistricts:1}
+  JH:{name:"Jharkhand",sheetId:"1zYHliQrSaBppIvO_el5DNK5UrnNZgNPmI7JDED6FlyQ",gid:"0",newGid:"1788601208",requestedDistricts:10,receivedDistricts:9,pendingDistricts:1},
+  KAR:{name:"Karnataka",sheetId:DEFAULT_SHEET_ID,gid:"542002121",newGid:"313608864",requestedDistricts:null,receivedDistricts:null,pendingDistricts:null}
 };
 
 const SUBD_MAP_SHEETS={
@@ -1231,7 +1232,7 @@ const SUBD_MAP_SHEETS={
   JH:{sheetId:DEFAULT_SHEET_ID,fallbackSheetIds:[STATES.JH.sheetId],sheetName:'Jhar_DB'}
 };
 
-const STATE_KEYS=["UP","MP","MAH","RAJ","BIHAR","ASSAM","WB","JH"];
+const STATE_KEYS=["UP","MP","MAH","RAJ","BIHAR","ASSAM","WB","JH","KAR"];
 const LOW_DIST_STATE_KEYS=["UP","MP","MAH","RAJ"];
 const TOTAL_SLIDES=STATE_KEYS.length*2+4;
 
@@ -1317,8 +1318,8 @@ function loadAll(){
   subDMapPoints={};
   jobs=[];
   STATE_KEYS.forEach(k=>{
-    jobs.push({stateKey:k,sheetId:STATES[k].sheetId,gid:STATES[k].gid,partySource:'Existing',distributorType:'PC',sourceSheet:k==='WB'?'WB':k});
-    jobs.push({stateKey:k,sheetId:STATES[k].sheetId,gid:STATES[k].newGid,partySource:'New',distributorType:'PC',sourceSheet:k==='WB'?'WB_New':k+'_New'});
+    jobs.push({stateKey:k,sheetId:STATES[k].sheetId,gid:STATES[k].gid,partySource:'Existing',distributorType:'PC',sourceSheet:k==='KAR'?'Kar':k});
+    jobs.push({stateKey:k,sheetId:STATES[k].sheetId,gid:STATES[k].newGid,partySource:'New',distributorType:'PC',sourceSheet:k==='KAR'?'Kar_New':k+'_New'});
 
     // West Bengal has one additional Food & Beverage distributor sheet.
     // Load by sheet name so no numeric gid is required.
@@ -2525,8 +2526,8 @@ function executionClass(v){
 }
 
 function renderDataStatusSlide(byState){
-  const pcDisplayOrder=['ASSAM','BIHAR','JH','MP','MAH','RAJ','UP','WB'];
-  const pcLabels={ASSAM:'Assam',BIHAR:'Bihar',JH:'Jharkhand',MP:'Madhya Pradesh',MAH:'MAH &amp; GOA',RAJ:'Rajasthan',UP:'UP',WB:'West Bengal'};
+  const pcDisplayOrder=['ASSAM','BIHAR','JH','KAR','MP','MAH','RAJ','UP','WB'];
+  const pcLabels={ASSAM:'Assam',BIHAR:'Bihar',JH:'Jharkhand',KAR:'Karnataka',MP:'Madhya Pradesh',MAH:'MAH &amp; GOA',RAJ:'Rajasthan',UP:'UP',WB:'West Bengal'};
   const pcRows=pcDisplayOrder.map((k,index)=>{
     const s=k==='WB' ? calc(byState.WB.pcRows||[],k,isWBPCSubmitted) : byState[k];
     const p1=s.ptypes.P1.towns;
@@ -3493,8 +3494,8 @@ function renderStateSlides(byState,detailByState){
             <h2>${STATES[k].name}</h2>
           </div>
           <div class="header-status anim-soft" style="--delay:.12s">
-            <span>${fmt(s.districtReceived)} / ${fmt(s.requested)} Districts</span>
-            <strong>${districtCoverage}% Received</strong>
+            <span>${s.requested==null?"District status not supplied":`${fmt(s.districtReceived)} / ${fmt(s.requested)} Districts`}</span>
+            <strong>${s.requested==null?"Awaiting district counts":`${districtCoverage}% Received`}</strong>
           </div>
         </div>
 
